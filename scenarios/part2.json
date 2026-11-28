@@ -1,0 +1,69 @@
+{
+  "title": "Статическая маршрутизация двух машин",
+  "group": "basic",
+  "checkpoints": [
+    {
+      "id": "interfaces-ws1",
+      "title": "Интерфейсы ws1",
+      "vm": "ws1",
+      "instruction": "Определи имя внутреннего интерфейса ws1. NAT-интерфейс Vagrant является служебным; лабораторный интерфейс — дополнительный Internal Network.",
+      "command": "ip -4 a"
+    },
+    {
+      "id": "interfaces-ws2",
+      "title": "Интерфейсы ws2",
+      "vm": "ws2",
+      "instruction": "Определи имя внутреннего интерфейса ws2.",
+      "command": "ip -4 a"
+    },
+    {
+      "id": "netplan-ws1",
+      "title": "Netplan ws1",
+      "vm": "ws1",
+      "instruction": "Настрой на лабораторном интерфейсе ws1 адрес 192.168.100.10/16 в Netplan. После изменения отдельной командой проверь активный файл конфигурации.",
+      "command": "sudo cat /etc/netplan/00-installer-config.yaml"
+    },
+    {
+      "id": "apply-ws1",
+      "title": "Применение Netplan на ws1",
+      "vm": "ws1",
+      "instruction": "Примени Netplan на ws1. Адреса проверь следующей отдельной командой.",
+      "command": "sudo netplan apply"
+    },
+    {
+      "id": "netplan-ws2",
+      "title": "Netplan ws2",
+      "vm": "ws2",
+      "instruction": "Настрой на лабораторном интерфейсе ws2 адрес 172.24.116.8/12. После изменения отдельной командой проверь активный файл конфигурации.",
+      "command": "sudo cat /etc/netplan/00-installer-config.yaml"
+    },
+    {
+      "id": "apply-ws2",
+      "title": "Применение Netplan на ws2",
+      "vm": "ws2",
+      "instruction": "Примени Netplan на ws2. Адреса проверь следующей отдельной командой.",
+      "command": "sudo netplan apply"
+    },
+    {
+      "id": "temp-routes",
+      "title": "Временные маршруты",
+      "vm": "ws1",
+      "instruction": "Добавь вручную маршруты командой ip r add в обе стороны. Сделай настройку на ws1 и ws2, затем покажи таблицу маршрутизации ws1.",
+      "command": "ip r"
+    },
+    {
+      "id": "ping",
+      "title": "Проверка связи между ws1 и ws2",
+      "vm": "ws1",
+      "instruction": "После добавления маршрутов проверь связь между ws1 и ws2.",
+      "command": "ping -c 4 172.24.116.8"
+    },
+    {
+      "id": "persistent",
+      "title": "Постоянные маршруты Netplan",
+      "vm": "ws1",
+      "instruction": "После проверки временных маршрутов добавь маршруты в Netplan на обеих машинах, перезагрузи их и проверь, что маршруты сохранились.",
+      "command": "ip r"
+    }
+  ]
+}

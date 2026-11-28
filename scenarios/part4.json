@@ -1,0 +1,48 @@
+{
+  "title": "Брандмауэр iptables",
+  "group": "basic",
+  "checkpoints": [
+    {
+      "id": "firewall-ws1",
+      "title": "/etc/firewall.sh на ws1",
+      "vm": "ws1",
+      "instruction": "Создай /etc/firewall.sh на ws1: очистка правил, TCP 22/80 и ICMP-логика по условию. Затем покажи файл.",
+      "command": "sudo cat /etc/firewall.sh"
+    },
+    {
+      "id": "firewall-ws2",
+      "title": "/etc/firewall.sh на ws2",
+      "vm": "ws2",
+      "instruction": "Создай альтернативную стратегию порядка ICMP-правил на ws2 и покажи файл.",
+      "command": "sudo cat /etc/firewall.sh"
+    },
+    {
+      "id": "run-firewall-ws1",
+      "title": "Запуск firewall ws1",
+      "vm": "ws1",
+      "instruction": "Сделай firewall.sh исполняемым отдельной командой, затем запусти его. Таблицу правил проверь следующей отдельной командой.",
+      "command": "sudo /etc/firewall.sh"
+    },
+    {
+      "id": "run-firewall-ws2",
+      "title": "Запуск firewall ws2",
+      "vm": "ws2",
+      "instruction": "Сделай firewall.sh исполняемым отдельной командой, затем запусти его. Таблицу правил проверь следующей отдельной командой.",
+      "command": "sudo /etc/firewall.sh"
+    },
+    {
+      "id": "ping",
+      "title": "Ping при включённом firewall",
+      "vm": "ws1",
+      "instruction": "С помощью ping определи машину, которая не отвечает по условиям firewall.",
+      "command": "ping -c 4 172.24.116.8"
+    },
+    {
+      "id": "nmap",
+      "title": "Проверка nmap -Pn",
+      "vm": "ws1",
+      "instruction": "Проверь через nmap -Pn, что не отвечающая на ping машина всё равно включена.",
+      "command": "nmap -Pn 172.24.116.8"
+    }
+  ]
+}

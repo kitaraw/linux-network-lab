@@ -1,0 +1,48 @@
+{
+  "title": "NAT",
+  "group": "advanced",
+  "checkpoints": [
+    {
+      "id": "apache-ws22",
+      "title": "Apache ports.conf ws22",
+      "vm": "ws22",
+      "instruction": "Настрой Apache на ws22 для прослушивания внешнего интерфейса/порта 80 согласно заданию и покажи ports.conf.",
+      "command": "sudo cat /etc/apache2/ports.conf"
+    },
+    {
+      "id": "apache-r1",
+      "title": "Apache ports.conf r1",
+      "vm": "r1",
+      "instruction": "Настрой Apache на r1 и покажи ports.conf.",
+      "command": "sudo cat /etc/apache2/ports.conf"
+    },
+    {
+      "id": "nat-firewall",
+      "title": "Firewall NAT на r2",
+      "vm": "r2",
+      "instruction": "Создай firewall на r2: очистка filter/NAT, FORWARD DROP, ICMP, SNAT/MASQUERADE для 10.20.0.0 и перенаправление порта 8080 на порт 80 машины ws22. После каждого изменения запускай firewall заново.",
+      "command": "sudo cat /etc/firewall.sh"
+    },
+    {
+      "id": "nat-rules",
+      "title": "Запуск NAT firewall",
+      "vm": "r2",
+      "instruction": "Сделай firewall.sh исполняемым отдельной командой, затем запусти firewall. Filter и NAT tables покажи отдельными командами.",
+      "command": "sudo /etc/firewall.sh"
+    },
+    {
+      "id": "snat-test",
+      "title": "Проверка SNAT",
+      "vm": "ws22",
+      "instruction": "Проверь SNAT согласно полному заданию через ping/telnet и зафиксируй ожидаемое поведение. Подставь фактический target через Custom command.",
+      "command": "ping -c 4 <SNAT_TEST_TARGET>"
+    },
+    {
+      "id": "dnat-test",
+      "title": "Проверка DNAT на порт 8080 машины ws22",
+      "vm": "ws11",
+      "instruction": "Проверь DNAT через telnet на адрес r2:8080 по схеме задания.",
+      "command": "telnet <R2_ADDRESS> 8080"
+    }
+  ]
+}

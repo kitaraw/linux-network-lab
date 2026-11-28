@@ -1,0 +1,41 @@
+{
+  "title": "SSH-туннели",
+  "group": "advanced",
+  "checkpoints": [
+    {
+      "id": "apache-localhost",
+      "title": "Apache ws22 только localhost",
+      "vm": "ws22",
+      "instruction": "Оставь Apache на ws22 доступным только через localhost. Конфигурацию и прослушиваемый сокет проверь отдельными командами.",
+      "command": "sudo ss -ltnp | grep ':80'"
+    },
+    {
+      "id": "local-tunnel",
+      "title": "Локальный SSH-туннель между ws21 и ws22",
+      "vm": "ws21",
+      "instruction": "В отдельном терминале ws21 запусти обычную команду ssh -N -L и оставь соединение открытым. Затем проверь порт и HTTP-запрос во втором терминале.",
+      "command": "ss -ltnp | grep ssh"
+    },
+    {
+      "id": "local-test",
+      "title": "Проверка локального туннеля",
+      "vm": "ws21",
+      "instruction": "В отдельном терминале выполни telnet 127.0.0.1 <локальный-порт> и зафиксируй результат.",
+      "command": "telnet 127.0.0.1 <LOCAL_PORT>"
+    },
+    {
+      "id": "remote-tunnel",
+      "title": "Обратный SSH-туннель между ws11 и ws22",
+      "vm": "ws11",
+      "instruction": "В отдельном терминале ws22 запусти обычную команду ssh -N -R к ws11 и оставь соединение открытым. Порт 8080 должен появиться на ws11 и вести к Apache на ws22.",
+      "command": "ss -ltnp | grep ssh"
+    },
+    {
+      "id": "remote-test",
+      "title": "Проверка удалённого туннеля",
+      "vm": "ws11",
+      "instruction": "В отдельном терминале проверь tunnel через telnet 127.0.0.1 <порт>, подставив порт из полного задания.",
+      "command": "telnet 127.0.0.1 <REMOTE_PORT>"
+    }
+  ]
+}

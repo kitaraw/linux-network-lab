@@ -1,0 +1,90 @@
+{
+  "title": "Статическая маршрутизация сети из пяти машин",
+  "group": "advanced",
+  "checkpoints": [
+    {
+      "id": "topology",
+      "title": "Физическая топология стенда",
+      "vm": "r1",
+      "instruction": "Стенд уже соединён: ws11 подключена к r1, r1 соединён с r2, а к r2 подключены ws21 и ws22. Назначь IP-адреса строго по схеме из полного задания.",
+      "command": "ip -br -4 a"
+    },
+    {
+      "id": "netplan-all",
+      "title": "Netplan пяти машин",
+      "vm": "r1",
+      "instruction": "Измени Netplan на ws11, ws21, ws22, r1 и r2 по схеме задания. На каждой машине проверь конфигурацию отдельной командой; checkpoint можно повторять после переключения VM.",
+      "command": "sudo cat /etc/netplan/00-installer-config.yaml"
+    },
+    {
+      "id": "forward-r1",
+      "title": "IPv4 forwarding на r1",
+      "vm": "r1",
+      "instruction": "Включи net.ipv4.ip_forward=1 временно отдельной командой и добавь постоянную настройку в /etc/sysctl.conf. Значение проверь отдельной командой.",
+      "command": "sysctl net.ipv4.ip_forward"
+    },
+    {
+      "id": "forward-r2",
+      "title": "IPv4 forwarding на r2",
+      "vm": "r2",
+      "instruction": "Включи forwarding на r2 отдельной командой и проверь значение отдельной командой.",
+      "command": "sysctl net.ipv4.ip_forward"
+    },
+    {
+      "id": "routes-ws11",
+      "title": "Маршруты ws11",
+      "vm": "ws11",
+      "instruction": "Настрой default route рабочей станции через r1 по схеме задания. Служебный Vagrant NAT default имеет metric 5000 и не должен выигрывать у твоего маршрута.",
+      "command": "ip r"
+    },
+    {
+      "id": "routes-r1",
+      "title": "Статические маршруты r1",
+      "vm": "r1",
+      "instruction": "Добавь на r1 маршрут к удалённой сети за r2 и покажи таблицу.",
+      "command": "ip r"
+    },
+    {
+      "id": "routes-r2",
+      "title": "Статические маршруты r2",
+      "vm": "r2",
+      "instruction": "Добавь на r2 маршрут к удалённой сети за r1 и покажи таблицу.",
+      "command": "ip r"
+    },
+    {
+      "id": "routes-clients",
+      "title": "Default routes ws21/ws22",
+      "vm": "ws21",
+      "instruction": "Настрой default route на ws21 и ws22 через r2. Покажи маршруты выбранной станции.",
+      "command": "ip r"
+    },
+    {
+      "id": "ping-e2e",
+      "title": "Сквозной ping",
+      "vm": "ws11",
+      "instruction": "Проверь сквозную связность от ws11 до удалённой рабочей станции. Введи фактический IP из схемы задания через Custom command.",
+      "command": "ping -c 4 <IP_ws21_или_ws22>"
+    },
+    {
+      "id": "traceroute",
+      "title": "Traceroute через r1/r2",
+      "vm": "ws11",
+      "instruction": "Проверь маршрут до удалённой рабочей станции через traceroute.",
+      "command": "traceroute <IP_ws21_или_ws22>"
+    },
+    {
+      "id": "tcpdump",
+      "title": "Наблюдение пакетов tcpdump",
+      "vm": "r1",
+      "instruction": "Запусти tcpdump на нужном интерфейсе r1/r2 и одновременно с другой машины отправь ping. Для интерактивной работы используй Open shell; затем зафиксируй короткий вывод tcpdump Custom command с -c.",
+      "command": "sudo tcpdump -ni <LAB_INTERFACE> -c 10 icmp"
+    },
+    {
+      "id": "icmp-error",
+      "title": "ICMP до несуществующего адреса",
+      "vm": "ws11",
+      "instruction": "Отправь ICMP к несуществующему адресу по условию и объясни сообщение маршрутизации.",
+      "command": "ping -c 3 <NON_EXISTENT_IP>"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+/.vagrant/
+.lab/
+/lab.config.json
+/src.zip
+/lab.ps1.bak-*

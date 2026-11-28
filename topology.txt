@@ -1,0 +1,17 @@
+BASIC (Parts 1-4)
+  ws1 ───── do2-basic ───── ws2
+
+ADVANCED (Parts 5-8)
+  ws11 ── do2-ws11-r1 ── r1 ── do2-r1-r2 ── r2 ── do2-r2-lan ── ws21
+                                                       └────────── ws22
+
+Adapter 1 on every VM: Vagrant management NAT (metric 5000).
+Lab adapters start from adapter 2 and are configured automatically by
+scripts/bootstrap.sh.
+
+IP plan:
+  ws1=192.168.100.10/16       ws2=172.24.116.8/12
+  ws11=10.10.0.2/18           r1-lan=10.10.0.1/18
+  r1-r2: r1=10.100.0.11/16    r2=10.100.0.12/16
+  r2-lan=10.20.0.1/26         ws21=10.20.0.2/26
+                                  ws22=10.20.0.10/26

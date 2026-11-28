@@ -1,0 +1,48 @@
+{
+  "title": "DHCP",
+  "group": "advanced",
+  "checkpoints": [
+    {
+      "id": "dhcp-r2",
+      "title": "DHCP configuration r2",
+      "vm": "r2",
+      "instruction": "Настрой /etc/dhcp/dhcpd.conf на r2 для внутренней сети: range, router, DNS. Покажи конфигурацию.",
+      "command": "sudo cat /etc/dhcp/dhcpd.conf"
+    },
+    {
+      "id": "dhcp-service-r2",
+      "title": "Перезапуск DHCP r2",
+      "vm": "r2",
+      "instruction": "Укажи интерфейс в /etc/default/isc-dhcp-server при необходимости, включи службу отдельной командой и перезапусти её. Статус проверь отдельной командой.",
+      "command": "sudo systemctl restart isc-dhcp-server"
+    },
+    {
+      "id": "ws21-address",
+      "title": "DHCP-адрес ws21",
+      "vm": "ws21",
+      "instruction": "Переведи лабораторный интерфейс ws21 на DHCP, обнови адрес и проверь его. Таблицу маршрутов покажи отдельной командой.",
+      "command": "ip -br -4 a"
+    },
+    {
+      "id": "ws21-ping",
+      "title": "Проверка связи ws21",
+      "vm": "ws21",
+      "instruction": "Выполни ping до адреса, требуемого полным заданием. Краткое условие конкретный target не содержит.",
+      "command": "ping -c 4 <TARGET_IP>"
+    },
+    {
+      "id": "dhcp-r1",
+      "title": "Reserved DHCP на r1",
+      "vm": "r1",
+      "instruction": "Для ws11 настрой на r1 выдачу DHCP-адреса, привязанную к MAC из полного задания/фактическому MAC ws11. Покажи конфигурацию.",
+      "command": "sudo cat /etc/dhcp/dhcpd.conf"
+    },
+    {
+      "id": "ws11-renew",
+      "title": "Адрес ws11 до/после DHCP renew",
+      "vm": "ws11",
+      "instruction": "Покажи адрес до обновления, запроси новый DHCP lease и покажи адрес после. Выбери фактический лабораторный интерфейс.",
+      "command": "ip -br -4 a"
+    }
+  ]
+}
